@@ -1,0 +1,76 @@
+Muhammed Favas M
+03/12/2025
+
+PROJECT NAME : STEGANOGRAPHY
+
+OVERVIEW
+This project implements LSB (Least Significant Bit) image steganography using BMP images. The program can hide a secret text file inside a BMP image and extract it back. It manipulates the least significant bits of image bytes so the visual appearance remains unchanged.
+
+FEATURES
+
+1.Encode and decode data inside BMP images.
+
+2.Stores magic string, extension size, extension, secret file size, and secret file data.
+
+3.Produces a stego BMP image that looks the same as the original.
+
+4.Recovers the exact secret file during decoding.
+
+PROJECT FILE STRUCTURE
+
+    encode.c - Contains encoding logic.
+    decode.c - Contains decoding logic.
+    encode.h - Encoding function prototypes.
+    decode.h - Decoding function prototypes.
+    common.c - Common operations.
+    common.h - Defines constants and shared functions.
+    types.h - Defines EncodeInfo and DecodeInfo structures.
+    Makefile - Compilation automation.
+
+ENCODING 
+
+    1.Validate command-line inputs.
+
+    2.Read filenames (source BMP, secret file, output BMP).
+
+    3.Open the necessary files.
+
+    4.Calculate secret file size and BMP storage capacity.
+
+    5.Copy the first 54 bytes (BMP header) to the output image.
+
+    6.Encode in order:
+    
+        -Magic string
+
+        -Extension size
+
+        -File extension (".txt")
+
+        -Secret file size
+
+        =Secret file data`
+
+    7.Copy remaining BMP data unchanged.
+
+    8.Close files.
+
+DECODING 
+
+    1.Open the stego BMP file.
+
+    2.Skip the BMP header.
+
+    3.Decode magic string.
+
+    4.Decode extension size.
+
+    5.Decode extension.
+
+    6.Decode secret file size.
+
+    7.Decode secret file data.
+
+    8.Save the recovered secret file.
+
+    9.Close files.
